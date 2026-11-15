@@ -185,7 +185,8 @@ To release a new version:
 
 #. Commit the changes.
 
-#. Add a tag named for the version, like ``1.2.3``.
+#. Add an annotated tag named for the version, like
+   ``git tag -s -m "Version 1.2.3" 1.2.3``.
 
-#. Push the tag, a GitHub action will use trusted publishing to publish to
-   PyPI.
+#. Push the commit and the tag with ``git push --follow-tags``. A GitHub
+   action will use trusted publishing to publish to PyPI.

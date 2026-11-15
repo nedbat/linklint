@@ -37,5 +37,5 @@ dist:
 release:
 	@echo "Update src/sphinx_linklint/__init__.py"
 	@echo "Update README.rst"
-	@echo "Tag in git"
-	@echo "Push to GitHub"
+	@echo "Tag in git: $ git tag -s -m "Version 1.2.3" 1.2.3"
+	@echo "Push to GitHub: $ git push --follow-tags"
