@@ -1,4 +1,4 @@
-.PHONY: venv install test quality clean sterile dist release
+.PHONY: venv install test quality upgrade clean sterile dist release
 
 venv: .venv
 .venv:
@@ -15,6 +15,12 @@ quality:
 	ruff check
 	ruff format
 	actionlint
+	prek run --all-files
+
+# Only take hook versions released more than 10 days ago.
+# https://blog.yossarian.net/2025/11/21/We-should-all-be-using-dependency-cooldowns
+upgrade:
+	prek update --cooldown-days 10
 
 clean:
 	rm -rf .coverage .coverage.* htmlcov tmp
